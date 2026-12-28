@@ -1,0 +1,49 @@
+Problem - 485
+Max Consecutive Ones
+
+// Brute Force
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+
+        int maxCount = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+
+            int count = 0;
+
+            for (int j = i; j < nums.length; j++) {
+
+                if (nums[j] == 1) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            maxCount = Math.max(maxCount, count);
+        }
+
+        return maxCount;
+    }
+}
+TC - O(n^2)
+SC - O(1)
+
+// Optimal - Single Traversal
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int count = 0;
+        int maxCount = 0;
+        for(int num : nums){
+            if(num == 1){
+                count ++;
+                maxCount = Math.max(maxCount,count);
+            }else{
+                count = 0;
+            }
+        }
+        return maxCount;
+    }
+}
+TC - O(n)
+SC - O(1)
